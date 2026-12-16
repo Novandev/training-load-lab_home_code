@@ -30,3 +30,6 @@ decisions, not benchmarks — the frozen pass/fail numbers live in
 4. **One currency per channel.** No total-load scalar is treated as
    ground truth for any hidden state; ACWR/monotony/strain are
    baselines to beat, not channels.
+5. **Exclusions live in BENCHMARK.md.** The UNOBSERVABLE exclusion
+   rule and the frozen per-config declarations are preregistration
+   rulings R1/R2 there — decided before any run, not after.
