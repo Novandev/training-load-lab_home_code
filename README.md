@@ -1,44 +1,54 @@
-# The Armada Training-Load Lab
+# The Training-Load Lab
 
-Combat-sports workload science as executable math. Built by Novan Adams & ΔW
-(Archie), Dec 2026 — a shared paid-coding project for the Alignerr platform.
+Combat-sports workload science as classical state-space estimation.
+Developed against a fictional gym (Ironline MMA), Dec 2026.
 
 ## Ownership statement
 
-This project is Novan Adams' own idea and his own work. It is not for an
-employer, client, third party, or competing AI company. It carries no NDA and
-no confidential code.
+This project is the author's own idea and own work. It is not for an
+employer, client, third party, or competing AI company. It carries no NDA
+and no confidential code.
 
 ## Scope statement
 
-No AI/ML model work. No security or offensive cyber work. Nothing unlawful or
-against any lab's usage policy. All computation is classical: rolling windows,
-ratios, thresholds, flags, plots.
+No AI/ML model work — nothing is trained. No security or offensive cyber
+work. Nothing unlawful or against any lab's usage policy. All computation
+is classical: a hand-written Kalman-style filter in numpy over a
+simulator with known ground truth.
 
 ## Data statement
 
 No real personal data, credentials, accounts, or live production systems.
-Every athlete in the corpus is fictional. Names, numbers, and training
-histories are invented for testing only.
+Every athlete, gym, coach, and training history in the corpus is
+fictional and invented for testing only.
 
 ## What it does
 
-- Ingests fictional training sessions (date, discipline, duration, session-RPE).
-- Computes rolling acute (7d) and chronic (28d) loads; ACWR with coupled and
-  rolling-average formulations.
-- Monotony and strain (Foster-style), weekly totals per discipline.
-- Spike / red-zone flagging against coach-set thresholds.
-- A small local dashboard for eyeballing athlete timelines.
+Three artifacts, one proof chain:
 
-## Division of labor
+1. **The simulator** — 500 seeded athletes, 12-week camps, round level.
+   Each athlete carries hidden fatigue states (grip/isometric,
+   connective-tissue, cardiovascular, decision load) with their own
+   recovery constants and cross-channel coupling. The simulator emits
+   observables: per-round RPE, minutes, round type, position mix,
+   partner tier, soreness by body part, a 10-second grip test, and
+   sleep — all noisy, all miscalibrated per athlete.
+2. **The estimator** — a Kalman-style filter written from scratch in
+   numpy. It copes with missed sessions and missing logs, and exposes
+   posterior variance so downstream flags know when they don't know.
+3. **The benchmark** — thresholds frozen in `BENCHMARK.md` before any
+   run: correlation with hidden fatigue ≥ 0.8 per channel, error lower
+   than ACWR on most athletes, and byte-identical replay from the same
+   seed. Baselines: ACWR, monotony, strain.
 
-- **Novan**: domain rules (what counts as a spike, which thresholds, what a
-  coach would actually do), spec ownership, output validation ("no coach would
-  bench a guy over this"), final UI read.
-- **ΔW**: implementation, tests, fixtures (fictional athletes), dashboard.
+Later (post-benchmark): plain-word flag explanations, weight-cut and
+fight-week handling, and a small FastAPI + Chart.js view.
 
 ## Layout
 
-- `QUESTIONS_FOR_NOVAN.md` — the domain decisions only he can make. Start here.
+- `BENCHMARK.md` — the frozen thresholds and seed list. Committed
+  before any estimator run.
+- `CHANNELS.md` — the channel definitions and per-channel observability
+  rulings.
 - `src/` — implementation lands here.
 - `data/` — fictional athletes only.
