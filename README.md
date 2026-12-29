@@ -50,5 +50,13 @@ fight-week handling, and a small FastAPI + Chart.js view.
   before any estimator run.
 - `CHANNELS.md` — the channel definitions and per-channel observability
   rulings.
-- `src/` — implementation lands here.
+- `src/tll/` — the package. Five modules, fixed at M01: `config.py`
+  (the decisions file), `rng.py` (the determinism contract),
+  `athlete.py` (the people), `camp.py` (the schedule), `simulator.py`
+  (the physics).
+- `tests/` — pytest suite, run on every step.
+- `scripts/run_camp.py` — the one front door from seed to artifacts.
+- `docs/` — the decision journal and milestone notes.
+- `data/generated/` — runner artifacts; regenerable from seeds, never
+  committed.
 - `data/` — fictional athletes only.
